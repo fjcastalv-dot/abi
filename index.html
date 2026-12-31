@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>ABI</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#04211a"><meta name="robots" content="noindex,nofollow">
-<style>body{margin:0;height:100vh;height:100dvh;background:#04211a;color:#fffdf6;display:grid;place-items:center;font:18px/1.4 system-ui,sans-serif}#c{width:46vw;max-width:240px;height:2px;background:#fff3}#b{height:100%;width:0;background:#fffdf6}form{display:grid;gap:14px;width:min(80vw,300px)}[hidden]{display:none!important}input,button{font:inherit;padding:12px 14px;border-radius:8px;border:1px solid #fffdf6;background:none;color:inherit}button{background:#fffdf6;color:#04211a}</style></head>
-<body><div id="c" role="progressbar" aria-label="Cargando"><div id="b"></div></div><form id="f" hidden><label for="k" id="m">Escribe la clave</label><input id="k" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Abrir</button></form>
+<html lang="es"><head><meta charset="utf-8"><title>ABI</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3f2f0"><meta name="robots" content="noindex,nofollow">
+<style>body{margin:0;height:100vh;height:100dvh;background:#f3f2f0;color:#04211a;display:grid;place-items:center;font:18px/1.4 system-ui,sans-serif}#c{width:min(46vw,200px);overflow:visible;transform-origin:50% 55%}#c.ya{animation:l .6s ease-in-out}@keyframes l{30%{transform:scale(1.12)}60%{transform:scale(.97)}}form{display:grid;gap:14px;width:min(80vw,300px)}[hidden]{display:none!important}input,button{font:inherit;padding:12px 14px;border-radius:8px;border:1px solid #04211a;background:none;color:inherit}button{background:#04211a;color:#fffdf6}</style></head>
+<body><svg id="c" viewBox="0 0 100 92" role="img" aria-label="Cargando"><clipPath id="k1"><path d="M50 88C18 64 5 48 5 29 5 14 16 5 28 5c9 0 17 5 22 14C55 10 63 5 72 5c12 0 23 9 23 24 0 19-13 35-45 59Z"/></clipPath><g clip-path="url(#k1)"><path id="o" fill="#0D9E5D" transform="translate(0 100)" d="M-100 0Q-75-5-50 0T0 0 50 0 100 0 150 0 200 0V110H-100Z"/></g><path fill="none" stroke="#04211a" stroke-width="1.6" d="M50 88C18 64 5 48 5 29 5 14 16 5 28 5c9 0 17 5 22 14C55 10 63 5 72 5c12 0 23 9 23 24 0 19-13 35-45 59Z"/></svg><form id="f" hidden><label for="k" id="m">Escribe la clave</label><input id="k" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Abrir</button></form>
 <script>(()=>{
-const $=i=>document.getElementById(i);let datos;
-const baja=async()=>{const r=await fetch('revista.bin');if(!r.ok)throw Error('red');const t=+r.headers.get('content-length')||8e6,l=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;p.push(value);n+=value.length;$('b').style.width=Math.min(100,n/t*100)+'%'}return new Uint8Array(await new Blob(p).arrayBuffer())};
-const pide=t=>{$('c').hidden=true;$('f').hidden=false;$('m').textContent=t};
+const $=i=>document.getElementById(i);let datos,meta=0,va=0,sigue=true,lleno;const llena=new Promise(r=>lleno=r);
+const late=t=>{if(!sigue)return;va=Math.min(meta,va+.012+(meta-va)*.03);$("o").setAttribute("transform",`translate(${t/30%100} ${98-104*va})`);if(va>=1)lleno();requestAnimationFrame(late)};requestAnimationFrame(late);
+const baja=async()=>{const r=await fetch('revista.bin?v=a8755e20');if(!r.ok)throw Error('red');const t=+r.headers.get('content-length')||8e6,l=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;p.push(value);n+=value.length;meta=Math.min(.95,n/t*.95)}return new Uint8Array(await new Blob(p).arrayBuffer())};
+const pide=t=>{$('c').setAttribute('hidden','');$('f').hidden=false;$('m').textContent=t};
 const abre=async clave=>{
 try{datos=datos||await baja()}catch(e){return pide('No cargó. Revisa tu internet y vuelve a intentar.')}
 let u;try{const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(clave),'PBKDF2',false,['deriveKey']);
@@ -16,7 +17,10 @@ const n=new DataView(u.buffer).getUint32(0),j=JSON.parse(new TextDecoder().decod
 for(const[a,l]of j.img){m[a]=URL.createObjectURL(new Blob([u.subarray(o,o+l)],{type:a.endsWith('jpg')?'image/jpeg':'image/webp'}));o+=l}
 window.FOTOS=s=>s.replace(/img\/([\w-]+\.(?:webp|jpg))/g,(x,a)=>m[a]||x);
 const h=j.html.replace(/url\((img\/[\w-]+\.(?:webp|jpg))\)/g,(x,a)=>'url('+FOTOS(a)+')');
+// La revista entra cuando el corazón está lleno y las primeras fotos ya están listas
+await Promise.all(['portada.webp','portada-mano.webp','lentes.webp','carta-foto.webp'].map(a=>{const i=new Image();i.src=m[a];return i.decode().catch(()=>{})}));
+meta=1;await Promise.race([llena,new Promise(r=>setTimeout(r,4000))]);$('c').classList.add('ya');await new Promise(r=>setTimeout(r,620));sigue=false;
 document.open();document.write(h);document.close()};
-$('f').onsubmit=e=>{e.preventDefault();$('c').hidden=false;$('f').hidden=true;abre($('k').value.trim())};
+$('f').onsubmit=e=>{e.preventDefault();$('c').removeAttribute('hidden');$('f').hidden=true;abre($('k').value.trim())};
 const c=decodeURIComponent(location.hash.slice(1));c?abre(c):pide('Escribe la clave');
 })()</script></body></html>
