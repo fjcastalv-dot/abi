@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>ABI</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3f2f0"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="ABI"><link rel="apple-touch-icon" href="icono.png">
-<style>body{margin:0;height:100vh;height:100dvh;background:#f3f2f0;color:#04211a;display:grid;place-items:center;font:18px/1.4 system-ui,sans-serif}body{overflow:hidden}#c{width:min(82vw,340px);overflow:visible;transform-origin:50% 55%}#c.ya{animation:l .6s ease-in-out}@keyframes l{30%{transform:scale(1.12)}60%{transform:scale(.97)}}form{display:grid;gap:14px;width:min(80vw,300px)}#t{position:fixed;left:0;right:0;top:min(50vh + min(41vw,170px),100vh - 48px);top:min(50dvh + min(41vw,170px),100dvh - 48px);text-align:center;opacity:0;transition:opacity .5s}#t.ve{opacity:1}[hidden]{display:none!important}input,button{font:inherit;padding:12px 14px;border-radius:8px;border:1px solid #04211a;background:none;color:inherit}button{background:#04211a;color:#fffdf6}</style></head>
+<style>html{cursor:pointer;-webkit-tap-highlight-color:transparent}body{margin:0;height:100vh;height:100dvh;background:#f3f2f0;color:#04211a;display:grid;place-items:center;font:18px/1.4 system-ui,sans-serif}body{overflow:hidden}#c{width:min(82vw,340px);overflow:visible;transform-origin:50% 55%}#c.ya{animation:l .6s ease-in-out}@keyframes l{30%{transform:scale(1.12)}60%{transform:scale(.97)}}form{display:grid;gap:14px;width:min(80vw,300px)}#t{position:fixed;left:0;right:0;top:min(50vh + min(41vw,170px),100vh - 48px);top:min(50dvh + min(41vw,170px),100dvh - 48px);text-align:center;opacity:0;transition:opacity .5s}#t.ve{opacity:1}[hidden]{display:none!important}input,button{font:inherit;padding:12px 14px;border-radius:8px;border:1px solid #04211a;background:none;color:inherit}button{background:#04211a;color:#fffdf6}</style></head>
 <body><svg id="c" viewBox="0 0 200 130" role="img" aria-label="Cargando"><path id="hilo" fill="none" stroke="#c4162a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M-560 96C-520 76-480 76-440 96S-360 116-320 96-240 76-200 96-120 116-80 96C-40 76 0 118 40 118 70 118 84 110 100 98 128 76 144 60 144 40 144 25 134 16 122 16 112 16 104 22 100 32 96 22 88 16 78 16 66 16 56 25 56 40 56 60 72 76 100 98 116 110 130 118 160 118 200 118 240 76 280 96S360 116 400 96 480 76 520 96 600 116 640 96 720 76 760 96"/></svg><div id="t" role="status"></div><form id="f" hidden><label for="k" id="m">Escribe la clave</label><input id="k" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Abrir</button></form>
 <script>(()=>{
 const $=i=>document.getElementById(i);let datos,ant=0,meta=0,va=0,sigue=true,lleno;const llena=new Promise(r=>lleno=r);
@@ -8,13 +8,13 @@ const $=i=>document.getElementById(i);let datos,ant=0,meta=0,va=0,sigue=true,lle
 const H=$('hilo'),LT=H.getTotalLength(),en=x=>{let a=0,b=LT;for(let i=0;i<24;i++){const m=(a+b)/2;H.getPointAtLength(m).x<x?a=m:b=m}return a};
 const hila=q=>{const u=innerWidth/2/$('c').clientWidth*200||100,l0=en(Math.max(-555,70-u)),l1=en(Math.min(755,130+u));H.style.strokeDasharray=`0 ${l0} ${q*(l1-l0)} ${LT}`};
 const late=t=>{if(!sigue)return;const dt=Math.min(.05,(t-(ant||t))/1000);ant=t;va=Math.min(meta,va+dt*(.38+(meta-va)*.3));hila(va);if(va>=1)lleno();requestAnimationFrame(late)};requestAnimationFrame(late);
-const baja=async()=>{const r=await fetch('revista.bin?v=0bb3e698');if(!r.ok)throw Error('red');const t=+r.headers.get('content-length')||8e6,l=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;p.push(value);n+=value.length;meta=Math.min(.95,n/t*.95)}return new Uint8Array(await new Blob(p).arrayBuffer())};
+const baja=async()=>{const r=await fetch('revista.bin?v=cfd493f4');if(!r.ok)throw Error('red');const t=+r.headers.get('content-length')||8e6,l=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;p.push(value);n+=value.length;meta=Math.min(.95,n/t*.95)}return new Uint8Array(await new Blob(p).arrayBuffer())};
 const pide=t=>{$('c').setAttribute('hidden','');$('f').hidden=false;$('m').textContent=t};
 const abre=async clave=>{
-try{datos=datos||await baja()}catch(e){return pide('No cargó. Revisa tu internet y vuelve a intentar.')}
+try{datos=datos||await baja()}catch(e){$('k').value=clave;$('k').hidden=true;return pide('No cargó. Revisa tu internet y vuelve a intentar.')}
 let u;try{const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(clave),'PBKDF2',false,['deriveKey']);
 const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:datos.slice(0,16),iterations:200000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt']);
-u=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:datos.slice(16,28)},k,datos.slice(28)))}catch(e){return pide('Esa clave no abre la revista. Prueba otra vez.')}
+u=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:datos.slice(16,28)},k,datos.slice(28)))}catch(e){$('k').hidden=false;return pide('Esa clave no abre la revista. Prueba otra vez.')}
 if(location.hash.slice(1)!==clave)history.replaceState(null,'','#'+clave);
 const n=new DataView(u.buffer).getUint32(0),j=JSON.parse(new TextDecoder().decode(u.subarray(4,4+n))),m={};let o=4+n;
 for(const[a,l]of j.img){m[a]=URL.createObjectURL(new Blob([u.subarray(o,o+l)],{type:a.endsWith('m4a')?'audio/mp4':a.endsWith('jpg')?'image/jpeg':'image/webp'}));o+=l}
@@ -24,11 +24,11 @@ const h=j.html.replace(/url\((img\/[\w-]+\.(?:webp|jpg))\)/g,(x,a)=>'url('+FOTOS
 await Promise.all(['portada.webp','portada-mano.webp','lentes.webp','carta-foto.webp'].map(a=>{const i=new Image();i.src=m[a];return i.decode().catch(()=>{})}));
 meta=1;await Promise.race([llena,new Promise(r=>setTimeout(r,4000))]);// El iPhone solo deja sonar musica despues de un toque: el corazon lleno espera ese toque
 let mu;if(m['musica.m4a']){mu=window.MUSICA=new Audio(m['musica.m4a']);mu.loop=true;mu.preload='auto';$('t').textContent='Toca el corazón';$('t').classList.add('ve');
-await new Promise(r=>addEventListener('click',()=>{mu.play().catch(()=>{});r()},{once:true}));$('t').classList.remove('ve')}
+await new Promise(r=>{const oye=()=>{mu.play().then(()=>{removeEventListener('click',oye);removeEventListener('touchend',oye);r()},()=>{if(++fallo>3)r()})};let fallo=0;$('c').onclick=()=>{};addEventListener('click',oye);addEventListener('touchend',oye)});$('t').classList.remove('ve')}
 $('c').classList.add('ya');await new Promise(r=>setTimeout(r,mu?1300:620));sigue=false;
 document.open();document.write(h);document.close();
 // Si bloquea el telefono o cambia de app, la cancion se pausa y sigue al volver
-if(mu){const oye=()=>{document.hidden?mu.pause():mu.play().catch(()=>{})};document.addEventListener('visibilitychange',oye);document.addEventListener('click',()=>{if(mu.paused&&!document.hidden)mu.play().catch(()=>{})})}};
+if(mu){const oye=()=>{document.hidden?mu.pause():mu.play().catch(()=>{})};document.addEventListener('visibilitychange',oye);for(const e of['click','touchend'])document.addEventListener(e,()=>{if(mu.paused&&!document.hidden)mu.play().catch(()=>{})})}};
 $('f').onsubmit=e=>{e.preventDefault();$('c').removeAttribute('hidden');$('f').hidden=true;abre($('k').value.trim())};
 const c=decodeURIComponent(location.hash.slice(1));c?abre(c):pide('Escribe la clave');
 })()</script></body></html>
