@@ -8,7 +8,7 @@ const $=i=>document.getElementById(i);let datos,ant=0,meta=0,va=0,sigue=true,lle
 const H=$('hilo'),LT=H.getTotalLength(),en=x=>{let a=0,b=LT;for(let i=0;i<24;i++){const m=(a+b)/2;H.getPointAtLength(m).x<x?a=m:b=m}return a};
 const hila=q=>{const u=innerWidth/2/$('c').clientWidth*200||100,l0=en(Math.max(-555,70-u)),l1=en(Math.min(755,130+u));H.style.strokeDasharray=`0 ${l0} ${q*(l1-l0)} ${LT}`};
 const late=t=>{if(!sigue)return;const dt=Math.min(.05,(t-(ant||t))/1000);ant=t;va=Math.min(meta,va+dt*(.38+(meta-va)*.3));hila(va);if(va>=1)lleno();requestAnimationFrame(late)};requestAnimationFrame(late);
-const baja=async()=>{const r=await fetch('revista.bin?v=cfd493f4');if(!r.ok)throw Error('red');const t=+r.headers.get('content-length')||8e6,l=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;p.push(value);n+=value.length;meta=Math.min(.95,n/t*.95)}return new Uint8Array(await new Blob(p).arrayBuffer())};
+const baja=async()=>{const r=await fetch('revista.bin?v=d47c6383');if(!r.ok)throw Error('red');const t=+r.headers.get('content-length')||8e6,l=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;p.push(value);n+=value.length;meta=Math.min(.95,n/t*.95)}return new Uint8Array(await new Blob(p).arrayBuffer())};
 const pide=t=>{$('c').setAttribute('hidden','');$('f').hidden=false;$('m').textContent=t};
 const abre=async clave=>{
 try{datos=datos||await baja()}catch(e){$('k').value=clave;$('k').hidden=true;return pide('No cargó. Revisa tu internet y vuelve a intentar.')}
